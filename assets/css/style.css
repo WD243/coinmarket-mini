@@ -1,4 +1,4 @@
-/* RESET */
+/* ================= RESET ================= */
 * {
     margin: 0;
     padding: 0;
@@ -6,298 +6,357 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
 }
 
-/* BODY */
+/* ================= BODY ================= */
 body {
-    background: #f8f9fa;
-    color: #111;
+    background: #0b1220;
+    color: #e5e7eb;
     font-size: 13px;
+    animation: fadeIn 0.4s ease;
 }
 
-/* HEADER */
+@keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+
+/* ================= HEADER ================= */
 .header {
-    background: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
+    background: linear-gradient(180deg, #0f1e3d, #0b1630);
+    border-bottom: 1px solid rgba(79,124,255,.25);
 }
 
 .header-container {
     max-width: 1200px;
-    margin: 0 auto;
-    padding: 10px 14px;
+    margin: auto;
+    padding: 12px 16px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-}
-
-/* LEFT */
-.header-left {
-    display: flex;
     align-items: center;
 }
 
 .logo {
-    font-size: 16px;
-    font-weight: 600;
-    margin-right: 24px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #4f7cff;
 }
 
 /* NAV */
 .nav a {
-    margin-right: 16px;
+    margin-right: 18px;
     text-decoration: none;
     font-size: 13px;
-    color: #555;
+    color: #c7d2fe;
+    position: relative;
+    transition: all .25s ease;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #4f7cff;
+    transition: width .25s ease;
 }
 
 .nav a:hover {
-    color: #3861fb;
+    color: #ffffff;
 }
 
-/* RIGHT */
-.header-right {
-    display: flex;
-    align-items: center;
-    font-size: 12px;
+.nav a:hover::after {
+    width: 100%;
 }
 
-/* MARKET STATUS */
 .market-status {
-    color: #16c784;
-    font-weight: 500;
+    color: #22c55e;
+    font-weight: 600;
 }
 
-/* CONTAINER */
+/* ================= CONTAINER ================= */
 .container {
     max-width: 1200px;
-    margin: 18px auto;
-    padding: 0 12px;
+    margin: 22px auto;
+    padding: 0 14px;
 }
 
-/* TITLE */
-.title {
-    font-size: 18px;
-    margin-bottom: 6px;
+/* ================= PAGE HEADER ================= */
+.page-header {
+    background: #0f1e3d;
+    border: 1px solid rgba(79,124,255,.25);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
 }
 
-/* LAST UPDATED */
-#last-update {
-    font-weight: 500;
+.page-title h1 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.page-title .subtitle {
+    font-size: 13px;
+    color: #9aa9ff;
+}
+
+/* ================= TOOLS ================= */
+.page-tools {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 /* SEARCH */
-.search-box {
-    margin: 10px 0;
+.search-box input {
+    width: 240px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #0b1220;
+    border: 1px solid rgba(79,124,255,.35);
+    color: #fff;
 }
 
-.search-box input {
-    width: 260px;
-    padding: 6px 10px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 13px;
+.search-box input:focus {
+    outline: none;
+    border-color: #4f7cff;
+    box-shadow: 0 0 0 3px rgba(79,124,255,.25);
 }
 
 /* SORT */
 .sort {
-    font-size: 12px;
-    margin-bottom: 8px;
+    display: flex;
+    gap: 8px;
 }
 
 .sort a {
-    margin-left: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(79,124,255,.35);
+    background: #0b1220;
+    color: #c7d2fe;
     text-decoration: none;
-    color: #3861fb;
+    transition: all .25s ease;
 }
 
-/* TABLE */
+.sort a:hover,
+.sort a.active {
+    background: #4f7cff;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(79,124,255,.45);
+}
+
+/* ================= TABLE ================= */
 .coin-table {
     width: 100%;
-    background: #fff;
+    background: #0f1e3d;
+    border-radius: 16px;
     border-collapse: collapse;
-    border-radius: 10px;
     overflow: hidden;
 }
 
 .coin-table th {
-    background: #f8f9fa;
-    text-align: left;
+    background: #0b1630;
+    color: #9aa9ff;
     font-size: 12px;
-    color: #555;
-    padding: 10px 8px;
-    border-bottom: 1px solid #eee;
+    padding: 12px;
 }
 
 .coin-table td {
-    padding: 10px 8px;
-    border-bottom: 1px solid #f1f1f1;
-    vertical-align: middle;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.coin-table tr {
+    transition: background .25s ease;
 }
 
 .coin-table tr:hover {
-    background: #fafafa;
+    background: rgba(79,124,255,.08);
 }
 
-/* COIN */
 .coin-link {
     text-decoration: none;
-    color: #111;
-    font-weight: 500;
+    color: #fff;
+    font-weight: 600;
 }
 
 .coin-link:hover {
-    color: #3861fb;
+    color: #4f7cff;
 }
 
-.coin-table small {
-    display: block;
-    font-size: 11px;
-    color: #888;
-}
-
-/* PRICE */
-.price, .marketcap {
-    white-space: nowrap;
-}
-
-/* UP / DOWN */
+/* ================= PRICE COLOR ================= */
 .up {
-    color: #16c784;
-    font-weight: 500;
+    color: #22c55e;
+    font-weight: 700;
 }
 
 .down {
-    color: #ea3943;
-    font-weight: 500;
+    color: #ef4444;
+    font-weight: 700;
 }
 
-/* PAGINATION */
-.pagination {
-    margin-top: 14px;
-}
-
-.pagination a {
-    display: inline-block;
-    padding: 5px 9px;
-    margin-right: 4px;
-    border-radius: 6px;
-    border: 1px solid #ddd;
-    font-size: 12px;
-    text-decoration: none;
-    color: #333;
-}
-
-.pagination a.active {
-    background: #3861fb;
-    color: #fff;
-    border-color: #3861fb;
-}
-
-/* FOOTER */
-.footer {
-    margin-top: 30px;
-    padding: 16px 0;
-    text-align: center;
-    font-size: 12px;
-    color: #777;
-    border-top: 1px solid #e5e7eb;
-    background: #f8f9fa;
-}
-
-.footer p {
-    margin: 0;
-}
-
-/* ===== COIN DETAIL ===== */
+/* ================= COIN DETAIL ================= */
 .coin-detail {
     max-width: 900px;
-    margin: 0 auto;
+    margin: auto;
 }
 
-/* HEADER */
 .coin-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .coin-name h2 {
-    font-size: 22px;
+    font-size: 24px;
 }
 
 .coin-name span {
     font-size: 14px;
-    color: #888;
+    color: #9aa9ff;
     margin-left: 6px;
 }
 
 .rank {
     font-size: 12px;
-    color: #666;
-}
-
-/* PRICE */
-.coin-price {
-    text-align: right;
+    color: #94a3b8;
 }
 
 .price-main {
-    font-size: 26px;
-    font-weight: 600;
+    font-size: 30px;
+    font-weight: 800;
 }
 
-.price-change {
-    font-size: 14px;
-}
-
-/* STATS */
+/* ================= STATS ================= */
 .coin-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-bottom: 26px;
 }
 
 .stat-card {
-    background: #fff;
-    padding: 14px;
-    border-radius: 10px;
-    border: 1px solid #eee;
+    background: #0f1e3d;
+    border: 1px solid rgba(79,124,255,.25);
+    border-radius: 16px;
+    padding: 16px;
+    transition: transform .25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
 }
 
 .stat-card span {
-    display: block;
     font-size: 12px;
-    color: #777;
+    color: #9aa9ff;
 }
 
 .stat-card strong {
-    font-size: 15px;
+    font-size: 16px;
 }
 
-/* CHART */
+/* ================= CHART ================= */
 .chart-box {
-    background: #fff;
-    padding: 16px;
-    border-radius: 10px;
-    border: 1px solid #eee;
+    background: #0f1e3d;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
 }
 
-.chart-box h3 {
-    font-size: 14px;
-    margin-bottom: 10px;
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
 }
 
-.chart-placeholder {
-    height: 240px;
-    border: 1px dashed #ccc;
+.chart-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* BUTTON GROUP */
+.chart-buttons {
+    display: inline-flex;
+    background: #0b1220;
+    padding: 4px;
+    border-radius: 999px;
+}
+
+.chart-buttons button {
+    border: none;
+    background: transparent;
+    padding: 7px 18px;
+    border-radius: 999px;
+    color: #9aa9ff;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.chart-buttons button:hover {
+    color: #fff;
+}
+
+.chart-buttons button.active {
+    background: #4f7cff;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(79,124,255,.6);
+}
+
+/* ================= PAGINATION ================= */
+.pagination {
+    margin-top: 26px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pagination a {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #0f1e3d;
+    border: 1px solid rgba(79,124,255,.35);
+    color: #c7d2fe;
+    text-decoration: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #999;
-    font-size: 13px;
+    transition: all .25s ease;
 }
 
-/* MOBILE */
+.pagination a:hover,
+.pagination a.active {
+    background: #4f7cff;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(79,124,255,.55);
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    margin-top: 60px;
+    padding: 32px 0;
+    background: linear-gradient(180deg,#0f1e3d,#08162e);
+    border-top: 1px solid rgba(79,124,255,.35);
+}
+
+.footer-inner {
+    text-align: center;
+    font-size: 13px;
+    color: #c7d2fe;
+}
+
+.footer-inner strong {
+    color: #4f7cff;
+}
+
+/* ================= MOBILE ================= */
 @media (max-width: 768px) {
     .coin-header {
         flex-direction: column;
@@ -305,11 +364,104 @@ body {
         gap: 10px;
     }
 
-    .coin-price {
-        text-align: left;
-    }
-
     .coin-stats {
         grid-template-columns: 1fr;
     }
+
+    .search-box input {
+        width: 100%;
+    }
 }
+
+/* ===== COLUMN ALIGN ===== */
+.coin-table th,
+.coin-table td {
+    vertical-align: middle;
+}
+
+/* Rank */
+.col-rank {
+    width: 50px;
+    text-align: center;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+/* Coin */
+.col-coin {
+    min-width: 220px;
+}
+
+.coin-symbol {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+/* Price */
+.col-price {
+    width: 140px;
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 24h Change */
+.col-change {
+    width: 100px;
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Market Cap */
+.col-marketcap {
+    width: 220px;
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+/* Hover row mượt hơn */
+.coin-table tbody tr {
+    transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.coin-table tbody tr:hover {
+    background: rgba(56,97,251,0.05);
+    transform: scale(1.002);
+}
+
+/* ===== ALIGN TABLE HEADER & BODY ===== */
+
+/* Rank (#) */
+.coin-table th.col-rank,
+.coin-table td.col-rank {
+    text-align: center;
+}
+
+/* Coin name */
+.coin-table th.col-coin,
+.coin-table td.col-coin {
+    text-align: left;
+}
+
+/* Price */
+.coin-table th.col-price,
+.coin-table td.col-price {
+    text-align: left;
+}
+
+/* 24h Change */
+.coin-table th.col-change,
+.coin-table td.col-change {
+    text-align: left;
+}
+
+/* Market Cap */
+.coin-table th.col-marketcap,
+.coin-table td.col-marketcap {
+    text-align: left;
+}
+
+

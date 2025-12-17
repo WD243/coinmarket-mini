@@ -71,11 +71,11 @@ $totalPage = ceil($totalRow / $limit);
 <table class="coin-table">
 <thead>
 <tr>
-    <th>#</th>
-    <th>Coin</th>
-    <th>Price</th>
-    <th>24h</th>
-    <th>Market Cap</th>
+    <th class="col-rank">#</th>
+    <th class="col-coin">Coin</th>
+    <th class="col-price">Price</th>
+    <th class="col-change">24h</th>
+    <th class="col-marketcap">Market Cap</th>
 </tr>
 </thead>
 
@@ -85,32 +85,32 @@ $i = $offset + 1;
 while ($row = $result->fetch_assoc()):
     $changeClass = $row['change_24h'] >= 0 ? 'up' : 'down';
 ?>
-<tr data-id="<?= $row['id'] ?>">
-    <td><?= $i++ ?></td>
+<tr>
+    <td class="col-rank"><?= $i++ ?></td>
 
-    <td>
+    <td class="col-coin">
         <a href="coin_detail.php?id=<?= $row['id'] ?>" class="coin-link">
             <strong><?= htmlspecialchars($row['name']) ?></strong>
-        </a>
-        <br>
+        </a><br>
         <small><?= strtoupper($row['symbol']) ?></small>
     </td>
 
-    <td class="price">
+    <td class="col-price">
         $<?= number_format($row['price'], 2) ?>
     </td>
 
-    <td class="change <?= $changeClass ?>">
+    <td class="col-change <?= $changeClass ?>">
         <?= number_format($row['change_24h'], 2) ?>%
     </td>
 
-    <td class="marketcap">
+    <td class="col-marketcap">
         $<?= number_format($row['market_cap']) ?>
     </td>
 </tr>
 <?php endwhile; ?>
 </tbody>
 </table>
+
 
 <!-- PAGINATION -->
 <div class="pagination">

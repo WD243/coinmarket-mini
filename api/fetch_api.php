@@ -1,7 +1,6 @@
 <?php
 include '../includes/db.php';
 
-// URL API lấy Full dữ liệu (Sparkline false, có price change %)
 $url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1&sparkline=false&price_change_percentage=1h,24h,7d,14d,30d,1y";
 
 $opts = [
@@ -11,7 +10,7 @@ $opts = [
 $context = stream_context_create($opts);
 
 $json = file_get_contents($url, false, $context);
-if ($json === FALSE) die("❌ Lỗi kết nối API CoinGecko. Hãy thử lại sau vài giây.");
+if ($json === FALSE) die("❌ Error connecting to API, please try again in few seconds.");
 
 $data = json_decode($json, true);
 
@@ -66,4 +65,3 @@ foreach ($data as $coin) {
 }
 
 echo "<h1>✔ update API data successfully</h1><a href='../pages/index.php'>Back to MiniCoinMarket</a>";
-?>

@@ -22,7 +22,7 @@ function cls($val) { return $val >= 0 ? 'text-up' : 'text-down'; }
         <div>
             <h1 style="display:inline-block; margin:0;"><?= htmlspecialchars($coin['name']) ?></h1>
             <span style="color:#8892b0; font-size:20px; margin-left:10px;">(<?= strtoupper($coin['symbol']) ?>)</span>
-            <h2 class="main-price" style="margin:5px 0 0 0;">$<?= number_format($coin['price'], 2) ?></h2>
+          <h2 id="detail-price" class="main-price" style="margin:5px 0 0 0;">$<?= number_format($coin['price'], 2) ?></h2>
         </div>
         <div>
             <?php if(isset($_SESSION['user_id'])): ?>
@@ -101,8 +101,39 @@ new TradingView.widget({
 function toggleWatchlist(id) {
     let fd = new FormData(); fd.append('coin_id', id);
     fetch('../api/toggle_watchlist.php', {method:'POST', body:fd})
-    .then(r=>r.json()).then(d=>alert(d.status==='success' ? (d.action==='added'?'Đã thêm!':'Đã xóa!') : d.message));
+    .then(r=>r.json()).then(d=>alert(d.status==='success' ? (d.action==='added'?'Added to your watchlist!':'Removed from your watchlist!') : d.message));
 }
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const rawSymbol = "<?= strtolower($coin['symbol']) ?>";
+    const pair = rawSymbol + "usdt"; // Ghép thêm usdt để khớp với Binance
+
+    const socket = new WebSocket("wss://stream.binance.com:9443/ws/" + pair + "@trade");
+
+    const priceElement = document.getElementById("detail-price");
+    let currentPrice = parseFloat("<?= $coin['price'] ?>"); // Giá gốc ban đầu
+
+    socket.onmessage = function(event) {
+        let data = JSON.parse(event.data);
+        let newPrice = parseFloat(data.p); // Giá mới từ Binance
+
+        priceElement.innerText = "$" + newPrice.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+        if (newPrice > currentPrice) {
+            priceElement.style.color = "#00c853"; // Xanh
+        } else if (newPrice < currentPrice) {
+            priceElement.style.color = "#ff3d00"; // Đỏ
+        }
+
+        setTimeout(() => {
+            priceElement.style.color = "#ffffff"; 
+        }, 500);
+
+        currentPrice = newPrice;
+    };
+});
 </script>
 
 <?php include '../includes/footer.php'; ?>

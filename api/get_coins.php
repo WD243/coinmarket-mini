@@ -1,13 +1,18 @@
 <?php
+// api/get_coins.php
 include '../includes/db.php';
 
-$sql = "SELECT coin_id, price, change_24h, market_cap FROM coins";
+header('Content-Type: application/json');
+
+$sql = "SELECT id, price, change_24h, market_cap FROM coins";
 $result = $conn->query($sql);
 
 $data = [];
-while ($row = $result->fetch_assoc()) {
-    $data[$row['coin_id']] = $row;
+if ($result) {
+    while ($row = $result->fetch_assoc()) {
+        $data[$row['id']] = $row;
+    }
 }
 
-header('Content-Type: application/json');
 echo json_encode($data);
+?>

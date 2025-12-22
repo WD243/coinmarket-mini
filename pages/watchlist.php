@@ -3,11 +3,10 @@
 include '../includes/db.php';
 include '../includes/header.php';
 
-// Kiểm tra đăng nhập (Header đã lo phần session, ở đây chỉ check lại)
 if (!isset($_SESSION['user_id'])) {
     echo "<div class='container' style='padding-top:50px; text-align:center;'>";
-    echo "<h2>Vui lòng đăng nhập để xem Watchlist</h2>";
-    echo "<a href='../auth/login.php' style='color:#64ffda; text-decoration:underline;'>Đến trang đăng nhập</a>";
+    echo "<h2 style='color:#fff;'>Please login to view your Watchlist</h2>"; // Đã sửa: Vui lòng đăng nhập...
+    echo "<a href='../auth/login.php' style='color:#64ffda; text-decoration:underline; font-size:18px;'>Go to Login page</a>"; // Đã sửa: Đến trang đăng nhập
     echo "</div>";
     include '../includes/footer.php';
     exit;
@@ -16,7 +15,6 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 
 // Lấy danh sách coin user đang theo dõi
-// Dùng JOIN để lấy thông tin coin từ bảng coins dựa trên coin_id trong bảng watchlist
 $sql = "
     SELECT c.* FROM coins c
     JOIN watchlist w ON c.id = w.coin_id
@@ -35,9 +33,9 @@ $result = $stmt->get_result();
 
     <?php if ($result->num_rows == 0): ?>
         <div style="text-align:center; margin-top:50px; color:#8892b0;">
-            <h3>Danh sách theo dõi trống</h3>
-            <p>Hãy ra trang chủ và thả tim cho coin bạn yêu thích nhé!</p>
-            <a href="index.php" style="color:#64ffda; font-weight:bold; margin-top:20px; display:inline-block;">Quay về trang chủ</a>
+            <h3>Your Watchlist is empty</h3>
+<p>Go to the homepage and add your favorite coins!</p>
+<a href="index.php" style="color:#64ffda; font-weight:bold; margin-top:20px; display:inline-block;">Back to Homepage</a>
         </div>
     <?php else: ?>
         <table class="coin-table">
@@ -96,8 +94,7 @@ $result = $stmt->get_result();
 <script>
 // Hàm xóa coin khỏi watchlist ngay tại trang Watchlist
 function removeFromWatchlist(coinId) {
-    if (!confirm('Bạn chắc chắn muốn xóa coin này khỏi Watchlist?')) return;
-
+if (!confirm('Are you sure you want to remove this coin?')) return;
     let formData = new FormData();
     formData.append('coin_id', coinId);
 
@@ -108,14 +105,12 @@ function removeFromWatchlist(coinId) {
     .then(res => res.json())
     .then(data => {
         if (data.status === 'success' && data.action === 'removed') {
-            // Xóa dòng tương ứng khỏi bảng bằng hiệu ứng fade out
             let row = document.getElementById('row-' + coinId);
             if (row) {
                 row.style.opacity = '0';
-                setTimeout(() => row.remove(), 300); // Đợi 0.3s rồi xóa hẳn
+                setTimeout(() => row.remove(), 300); 
             }
             
-            // Nếu xóa hết thì reload lại để hiện thông báo trống (tùy chọn)
             if (document.querySelectorAll('tbody tr').length <= 1) {
                 setTimeout(() => location.reload(), 300);
             }

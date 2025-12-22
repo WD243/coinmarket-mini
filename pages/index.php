@@ -33,129 +33,149 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 /* ========= TOTAL ========= */
-$countSql = "
-    SELECT COUNT(*) AS total
-    FROM coins
-    WHERE name LIKE ? OR symbol LIKE ?
-";
+$countSql = "SELECT COUNT(*) AS total FROM coins WHERE name LIKE ? OR symbol LIKE ?";
 $countStmt = $conn->prepare($countSql);
 $countStmt->bind_param("ss", $search, $search);
 $countStmt->execute();
 $totalRow = $countStmt->get_result()->fetch_assoc()['total'];
 $totalPage = ceil($totalRow / $limit);
-
 ?>
 
-<h2 class="title">Today's Cryptocurrency Prices</h2>
+<div class="container" style="padding-bottom:50px;">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+        <h2 class="title" style="color:#fff; margin:0;">Today's Cryptocurrency Prices</h2>
+        <p style="font-size:12px; color:#8892b0; margin:0;">
+            Last updated: <span id="last-update" style="color:#64ffda">--</span>
+        </p>
+    </div>
 
-<!-- SEARCH -->
-<form class="search-box" method="GET">
-    <input type="text" name="q" placeholder="Search coin..."
-           value="<?= htmlspecialchars($q) ?>">
-</form>
+    <div style="display:flex; justify-content:space-between; margin: 20px 0;">
+        <form class="search-box" method="GET">
+            <input type="text" name="q" placeholder="Search coin..." 
+                   value="<?= htmlspecialchars($q) ?>"
+                   style="padding:10px; border-radius:5px; border:1px solid #233554; background:#112240; color:#fff;">
+        </form>
 
-<!-- SORT -->
-<div class="sort">
-    Sort by:
-    <a href="?sort=market_cap&q=<?= urlencode($q) ?>">Market Cap</a>
-    <a href="?sort=price&q=<?= urlencode($q) ?>">Price</a>
-    <a href="?sort=change_24h&q=<?= urlencode($q) ?>">24h</a>
+        <div class="sort" style="color:#8892b0;">
+            Sort by:
+            <a href="?sort=market_cap&q=<?= urlencode($q) ?>" style="margin-left:5px; color:<?= $sort=='market_cap'?'#64ffda':'inherit' ?>">Market Cap</a> | 
+            <a href="?sort=price&q=<?= urlencode($q) ?>" style="margin-left:5px; color:<?= $sort=='price'?'#64ffda':'inherit' ?>">Price</a> | 
+            <a href="?sort=change_24h&q=<?= urlencode($q) ?>" style="margin-left:5px; color:<?= $sort=='change_24h'?'#64ffda':'inherit' ?>">24h</a>
+        </div>
+    </div>
+
+    <table class="coin-table">
+        <thead>
+        <tr>
+            <th class="col-rank">#</th>
+            <th class="col-coin">Coin</th>
+            <th class="col-price">Price</th>
+            <th class="col-change">24h</th>
+            <th class="col-marketcap">Market Cap</th>
+        </tr>
+        </thead>
+
+        <tbody id="coin-body">
+        <?php
+        $i = $offset + 1;
+        while ($row = $result->fetch_assoc()):
+            // SỬA LỖI 1: Đổi class 'up'/'down' thành 'text-up'/'text-down' cho khớp CSS
+            $changeClass = $row['change_24h'] >= 0 ? 'text-up' : 'text-down';
+        ?>
+       <tr data-id="<?= $row['id'] ?>" data-symbol="<?= strtolower($row['symbol']) ?>usdt">
+            <td class="col-rank" style="color:#8892b0;"><?= $i++ ?></td>
+
+            <td class="col-coin">
+                <a href="coin_detail.php?id=<?= $row['id'] ?>" class="coin-link" style="display:flex; align-items:center;">
+                    <strong style="color:#fff; font-size:16px;"><?= htmlspecialchars($row['name']) ?></strong>
+                    <span style="color:#8892b0; margin-left:8px; font-size:12px;"><?= strtoupper($row['symbol']) ?></span>
+                </a>
+            </td>
+
+            <td class="col-price" style="font-weight:bold;">
+                $<?= number_format($row['price'], 2) ?>
+            </td>
+
+            <td class="col-change <?= $changeClass ?>">
+                <?= number_format($row['change_24h'], 2) ?>%
+            </td>
+
+            <td class="col-marketcap">
+                $<?= number_format($row['market_cap']) ?>
+            </td>
+        </tr>
+        <?php endwhile; ?>
+        </tbody>
+    </table>
+
+    <div class="pagination" style="margin-top:20px; text-align:center;">
+        <?php for ($i = 1; $i <= $totalPage; $i++): ?>
+            <a href="?page=<?= $i ?>&q=<?= urlencode($q) ?>&sort=<?= $sort ?>"
+               style="padding:5px 10px; margin:0 2px; border:1px solid #233554; border-radius:3px; color: <?= $i == $page ? '#0a192f' : '#8892b0' ?>; background: <?= $i == $page ? '#64ffda' : 'transparent' ?>;">
+                <?= $i ?>
+            </a>
+        <?php endfor; ?>
+    </div>
+
 </div>
 
-
-<p style="font-size:12px; color:#666; margin-bottom:6px">
-    Last updated: <span id="last-update">--</span>
-</p>
-
-<!-- TABLE -->
-<table class="coin-table">
-<thead>
-<tr>
-    <th class="col-rank">#</th>
-    <th class="col-coin">Coin</th>
-    <th class="col-price">Price</th>
-    <th class="col-change">24h</th>
-    <th class="col-marketcap">Market Cap</th>
-</tr>
-</thead>
-
-<tbody id="coin-body">
-<?php
-$i = $offset + 1;
-while ($row = $result->fetch_assoc()):
-    $changeClass = $row['change_24h'] >= 0 ? 'up' : 'down';
-?>
-<tr>
-    <td class="col-rank"><?= $i++ ?></td>
-
-    <td class="col-coin">
-        <a href="coin_detail.php?id=<?= $row['id'] ?>" class="coin-link">
-            <strong><?= htmlspecialchars($row['name']) ?></strong>
-        </a><br>
-        <small><?= strtoupper($row['symbol']) ?></small>
-    </td>
-
-    <td class="col-price">
-        $<?= number_format($row['price'], 2) ?>
-    </td>
-
-    <td class="col-change <?= $changeClass ?>">
-        <?= number_format($row['change_24h'], 2) ?>%
-    </td>
-
-    <td class="col-marketcap">
-        $<?= number_format($row['market_cap']) ?>
-    </td>
-</tr>
-<?php endwhile; ?>
-</tbody>
-</table>
-
-
-<!-- PAGINATION -->
-<div class="pagination">
-<?php for ($i = 1; $i <= $totalPage; $i++): ?>
-    <a href="?page=<?= $i ?>&q=<?= urlencode($q) ?>&sort=<?= $sort ?>"
-       class="<?= $i == $page ? 'active' : '' ?>">
-       <?= $i ?>
-    </a>
-<?php endfor; ?>
-</div>
-
-<!-- AJAX AUTO UPDATE -->
 <script>
-function updateCoins() {
-    fetch("../api/get_coins.php")
-        .then(res => res.json())
-        .then(data => {
-
-            document.querySelectorAll("tr[data-id]").forEach(row => {
-                let id = row.dataset.id;
-                if (!data[id]) return;
-
-                let price = parseFloat(data[id].price);
-                let change = parseFloat(data[id].change_24h);
-                let marketcap = parseFloat(data[id].market_cap);
-
-                row.querySelector(".price").innerHTML =
-                    "$" + price.toLocaleString(undefined, {minimumFractionDigits: 2});
-
-                let changeCell = row.querySelector(".change");
-                changeCell.innerHTML = change.toFixed(2) + "%";
-                changeCell.className = "change " + (change >= 0 ? "up" : "down");
-
-                row.querySelector(".marketcap").innerHTML =
-                    "$" + marketcap.toLocaleString();
-            });
-
-            document.getElementById("last-update").innerText =
-                new Date().toLocaleTimeString();
-        });
+function startRealtimeClock() {
+    function updateTime() {
+        const now = new Date();
+        // Hiển thị giờ:phút:giây (Ví dụ: 10:05:30 AM)
+        document.getElementById("last-update").innerText = now.toLocaleTimeString();
+    }
+    
+    updateTime(); // Chạy ngay lập tức để không bị hiện "--"
+    setInterval(updateTime, 1000); // Lặp lại mỗi 1 giây
 }
 
+function connectWebSocket() {
+    let symbols = [];
+    document.querySelectorAll("tr[data-symbol]").forEach(row => {
+        let sym = row.dataset.symbol; 
+        symbols.push(sym + "@trade"); 
+    });
 
-// auto refresh mỗi 5 giây
-setInterval(updateCoins, 5000);
+    if (symbols.length === 0) return;
+
+    let streamName = symbols.join("/");
+    let socket = new WebSocket("wss://stream.binance.com:9443/ws/" + streamName);
+
+    socket.onmessage = function(event) {
+        let data = JSON.parse(event.data);
+        let symbol = data.s.toLowerCase(); 
+        let price = parseFloat(data.p);
+
+        let row = document.querySelector(`tr[data-symbol='${symbol}']`);
+        if (row) {
+            let priceCell = row.querySelector(".col-price");
+            let oldPrice = parseFloat(priceCell.innerText.replace(/[$,]/g, ''));
+            
+            priceCell.innerHTML = "$" + price.toLocaleString(undefined, {minimumFractionDigits: 2});
+            
+            if (price > oldPrice) {
+                priceCell.style.color = "#00c853";
+                setTimeout(() => priceCell.style.color = "", 500);
+            } else if (price < oldPrice) {
+                priceCell.style.color = "#ff3d00";
+                setTimeout(() => priceCell.style.color = "", 500);
+            }
+        }
+    };
+    
+    console.log("⚡ Connected to Binance WebSocket");
+}
+
+function fetchNewDataFromCoinGecko() {
+    console.log("🔄 Syncing DB...");
+    fetch("../api/fetch_api.php").catch(err => console.error(err));
+}
+
+startRealtimeClock();       
+connectWebSocket();         
+setInterval(fetchNewDataFromCoinGecko, 60000); 
 </script>
-
 <?php include '../includes/footer.php'; ?>

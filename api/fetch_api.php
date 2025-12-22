@@ -65,5 +65,5 @@ foreach ($data as $coin) {
     $stmt->execute();
 }
 
-echo "<h1>✔ Đã cập nhật dữ liệu thành công!</h1><a href='../pages/index.php'>Về trang chủ</a>";
+echo "<h1>✔ update API data successfully</h1><a href='../pages/index.php'>Back to MiniCoinMarket</a>";
 ?>
